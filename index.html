@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Raz's AI GIF Engine 🎬</title>
+    <meta name="description" content="Find any GIF instantly with AI-powered search using Tenor & Giphy APIs. Copy to clipboard with one click!">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">
+                <h1>🎬 Raz's AI GIF Engine</h1>
+                <p>Find any GIF instantly with AI-powered search</p>
+            </div>
+            <div class="user-controls">
+                <div class="usage-counter">
+                    <span id="usage-count">0</span> / <span id="usage-limit">10</span> searches today
+                </div>
+                <button id="upgrade-btn" class="upgrade-btn">
+                    <i class="fas fa-crown"></i> Go Premium - $4.99/mo
+                </button>
+            </div>
+        </header>
+
+        <!-- Search Section -->
+        <div class="search-section">
+            <div class="search-bar">
+                <input type="text" id="search-input" placeholder="Describe the GIF you want... (e.g., 'happy cat dancing', 'excited reaction', 'mind blown')" />
+                <div class="search-controls">
+                    <select id="api-selector">
+                        <option value="both">Both APIs</option>
+                        <option value="tenor">Tenor</option>
+                        <option value="giphy">Giphy</option>
+                    </select>
+                    <button id="search-btn">
+                        <i class="fas fa-search"></i> Search
+                    </button>
+                </div>
+            </div>
+            
+            <div class="search-options">
+                <label>
+                    <input type="checkbox" id="hq-only" /> High Quality Only
+                </label>
+                <label>
+                    <input type="checkbox" id="safe-search" checked /> Safe Search
+                </label>
+                <select id="category-filter">
+                    <option value="">All Categories</option>
+                    <option value="reaction">Reactions</option>
+                    <option value="dance">Dance</option>
+                    <option value="animals">Animals</option>
+                    <option value="sports">Sports</option>
+                    <option value="comedy">Comedy</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- Results Section -->
+        <div class="results-section">
+            <div class="results-header">
+                <h3 id="results-title">Ready to search for GIFs!</h3>
+                <div class="results-controls">
+                    <button id="clear-results" style="display: none;">
+                        <i class="fas fa-trash"></i> Clear
+                    </button>
+                </div>
+            </div>
+            
+            <div id="loading" class="loading" style="display: none;">
+                <i class="fas fa-spinner fa-spin"></i>
+                <p>Finding the perfect GIFs...</p>
+            </div>
+
+            <div id="results-grid" class="results-grid"></div>
+            
+            <button id="load-more" class="load-more-btn" style="display: none;">
+                <i class="fas fa-plus"></i> Load More GIFs
+            </button>
+        </div>
+
+        <!-- Usage Limit Modal -->
+        <div id="limit-modal" class="modal">
+            <div class="modal-content">
+                <h3><i class="fas fa-exclamation-triangle"></i> Daily Limit Reached</h3>
+                <p>You've used all 10 free searches for today. Upgrade to Premium for unlimited searches!</p>
+                <div class="modal-actions">
+                    <button id="upgrade-modal-btn" class="premium-btn">
+                        <i class="fas fa-crown"></i> Get Premium - $4.99/mo
+                    </button>
+                    <button id="close-modal" class="secondary-btn">Maybe Later</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Premium Features Modal -->
+        <div id="premium-modal" class="modal">
+            <div class="modal-content">
+                <h3><i class="fas fa-crown"></i> Go Premium</h3>
+                <div class="premium-features">
+                    <ul>
+                        <li><i class="fas fa-infinity"></i> Unlimited GIF searches</li>
+                        <li><i class="fas fa-bolt"></i> Priority API access (faster results)</li>
+                        <li><i class="fas fa-hd-video"></i> HD quality downloads</li>
+                        <li><i class="fas fa-history"></i> Search history & favorites</li>
+                        <li><i class="fas fa-palette"></i> Custom collections</li>
+                        <li><i class="fas fa-ad"></i> No ads</li>
+                    </ul>
+                    <div class="pricing">
+                        <span class="price">$4.99</span>
+                        <span class="period">/month</span>
+                    </div>
+                </div>
+                <div class="modal-actions">
+                    <div id="stripe-checkout"></div>
+                    <button id="close-premium-modal" class="secondary-btn">Cancel</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div id="toast" class="toast"></div>
+
+    <!-- Scripts -->
+    <script src="https://js.stripe.com/v3/"></script>
+    <script src="script.js"></script>
+</body>
+</html>
